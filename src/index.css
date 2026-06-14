@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: transparent; /* Permet le Glassmorphism si Electron est transparent */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  /* Fond simulant un OS derrière la fenêtre, ou juste un dégradé si non transparent */
+  background: linear-gradient(135deg, #1e1e24 0%, #2a2a35 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+/* Draggable area for Electron frameless window */
+.titlebar-drag-region {
+  -webkit-app-region: drag;
+  height: 32px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+/* Button areas shouldn't be draggable */
+button, a, input, .no-drag {
+  -webkit-app-region: no-drag;
+}
